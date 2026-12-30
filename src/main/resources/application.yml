@@ -1,0 +1,39 @@
+# Configuracion de arranque del servicio de algoritmos de prestamos.
+# El nucleo no usa base de datos: el procesamiento de lotes y el analisis JTL
+# se ejecutan en memoria, por lo que no hay datasource ni migraciones.
+server:
+  port: 8080
+
+spring:
+  application:
+    name: loan-algorithms
+
+management:
+  endpoints:
+    web:
+      exposure:
+        # Solo salud e informacion quedan expuestas en la API publica.
+        include: health,info
+  endpoint:
+    health:
+      # El detalle permite diagnosticar el estado durante las corridas de estres.
+      show-details: always
+      probes:
+        # Habilita liveness y readiness para smoke tests y orquestadores.
+        enabled: true
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: "${spring.application.name}"
+    description: Procesamiento y optimizacion de lotes de solicitudes de prestamos
+    domain: solicitudes de prestamos y analisis JTL de JMeter
+
+logging:
+  level:
+    root: INFO
+    com.pragma.loanalgorithms: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %-5level [%thread] %logger{36} - %msg%n"
